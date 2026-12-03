@@ -22,7 +22,7 @@
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>
-    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="3dp" android:layout_marginBottom="4dp" android:background="#40E6DFF0" />
+    <TextView android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="3dp" android:layout_marginBottom="4dp" android:background="#40E6DFF0" android:text="" />
     <LinearLayout android:id="@+id/widget_week" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:gravity="center">
         <LinearLayout android:id="@+id/day_cell0" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1dp" android:background="@drawable/widget_day" android:orientation="vertical" android:gravity="center">
             <TextView android:id="@+id/day0" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="true" android:text="T1" android:textColor="#A9A5B4" android:textSize="7sp" android:singleLine="true" />
