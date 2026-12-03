@@ -131,14 +131,43 @@ public class MainActivity extends Activity {
         private final Context context;
         Bridge(Context c) { context = c.getApplicationContext(); }
         @JavascriptInterface public void storeValue(String key, String value) {
-            android.content.SharedPreferences prefs=context.getSharedPreferences("maylich", MODE_PRIVATE);prefs.edit().putString("web_"+key, value).apply();
-            if("widgetPrefs".equals(key)){try{JSONObject p=new JSONObject(value),state=new JSONObject(prefs.getString("widget_state","{}"));state.put("personal",p.optString("personalText",""));state.put("showLunar",p.optBoolean("showLunar",true));state.put("showWeek",p.optBoolean("showWeek",true));state.put("showCity",p.optBoolean("showCity",true));state.put("accent",p.optString("accent","mint"));prefs.edit().putString("widget_state",state.toString()).apply();runOnUiThread(()->MayLichWidget.updateAll(context));}catch(Exception ignored){}}
+            android.content.SharedPreferences prefs=context.getSharedPreferences("maylich", MODE_PRIVATE);
+            prefs.edit().putString("web_"+key, value).apply();
+            try {
+                JSONObject state=new JSONObject(prefs.getString("widget_state","{}"));
+                if("widgetPrefs".equals(key)) {
+                    JSONObject p=new JSONObject(value);
+                    state.put("personal",p.optString("personalText",""));
+                    state.put("showLunar",p.optBoolean("showLunar",true));
+                    state.put("showWeek",p.optBoolean("showWeek",true));
+                    state.put("showCity",p.optBoolean("showCity",true));
+                    state.put("showPet",p.optBoolean("showPet",false));
+                    state.put("accent",p.optString("accent","mint"));
+                } else if("petState".equals(key)) {
+                    JSONObject p=new JSONObject(value);
+                    state.put("petHappiness",p.optInt("happiness",5));
+                    state.put("petLastInteraction",p.optLong("lastInteraction",System.currentTimeMillis()));
+                    state.put("petProcessedTicks",p.optInt("processedTicks",0));
+                    state.put("petTapCount",p.optInt("tapCount",0));
+                }
+                prefs.edit().putString("widget_state",state.toString()).apply();
+                runOnUiThread(()->MayLichWidget.updateAll(context));
+            } catch(Exception ignored) {}
         }
         @JavascriptInterface public void removeValue(String key) {
             context.getSharedPreferences("maylich", MODE_PRIVATE).edit().remove("web_"+key).apply();
         }
         @JavascriptInterface public void syncWidgetState(String value) {
-            context.getSharedPreferences("maylich", MODE_PRIVATE).edit().putString("widget_state", value).apply();
+            android.content.SharedPreferences prefs=context.getSharedPreferences("maylich", MODE_PRIVATE);
+            try {
+                JSONObject incoming=new JSONObject(value);
+                JSONObject previous=new JSONObject(prefs.getString("widget_state","{}"));
+                incoming.put("petHappiness",previous.optInt("petHappiness",5));
+                incoming.put("petLastInteraction",previous.optLong("petLastInteraction",System.currentTimeMillis()));
+                incoming.put("petProcessedTicks",previous.optInt("petProcessedTicks",0));
+                incoming.put("petTapCount",previous.optInt("petTapCount",0));
+                prefs.edit().putString("widget_state",incoming.toString()).apply();
+            } catch(Exception ignored) { prefs.edit().putString("widget_state",value).apply(); }
             runOnUiThread(() -> MayLichWidget.updateAll(context));
         }
         @JavascriptInterface public void pinWidget() {
