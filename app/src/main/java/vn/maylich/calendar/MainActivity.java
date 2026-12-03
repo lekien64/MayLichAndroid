@@ -149,10 +149,14 @@ public class MainActivity extends Activity {
                     state.put("petLastInteraction",p.optLong("lastInteraction",System.currentTimeMillis()));
                     state.put("petProcessedTicks",p.optInt("processedTicks",0));
                     state.put("petTapCount",p.optInt("tapCount",0));
+                    state.put("petEatenTicks",p.optInt("eatenTicks",0));
                 }
                 prefs.edit().putString("widget_state",state.toString()).apply();
                 runOnUiThread(()->MayLichWidget.updateAll(context));
             } catch(Exception ignored) {}
+        }
+        @JavascriptInterface public String getStoredValue(String key) {
+            return context.getSharedPreferences("maylich", MODE_PRIVATE).getString("web_"+key, null);
         }
         @JavascriptInterface public void removeValue(String key) {
             context.getSharedPreferences("maylich", MODE_PRIVATE).edit().remove("web_"+key).apply();
@@ -166,6 +170,7 @@ public class MainActivity extends Activity {
                 incoming.put("petLastInteraction",previous.optLong("petLastInteraction",System.currentTimeMillis()));
                 incoming.put("petProcessedTicks",previous.optInt("petProcessedTicks",0));
                 incoming.put("petTapCount",previous.optInt("petTapCount",0));
+                incoming.put("petEatenTicks",previous.optInt("petEatenTicks",0));
                 prefs.edit().putString("widget_state",incoming.toString()).apply();
             } catch(Exception ignored) { prefs.edit().putString("widget_state",value).apply(); }
             runOnUiThread(() -> MayLichWidget.updateAll(context));
