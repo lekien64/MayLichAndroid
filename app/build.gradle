@@ -1,0 +1,26 @@
+plugins { id "com.android.application" }
+
+android {
+    namespace "vn.maylich.calendar"
+    compileSdk 36
+    defaultConfig {
+        applicationId "vn.maylich.calendar"
+        minSdk 23
+        targetSdk 36
+        versionCode 1000000
+        versionName "1.0.0"
+    }
+    signingConfigs {
+        release {
+            storeFile rootProject.file("maylich-release.jks")
+            storePassword System.getenv("KEYSTORE_PASSWORD") ?: ""
+            keyAlias System.getenv("KEY_ALIAS") ?: "maylich"
+            keyPassword System.getenv("KEY_PASSWORD") ?: ""
+        }
+    }
+    buildTypes {
+        release { signingConfig signingConfigs.release; minifyEnabled false }
+    }
+}
+
+dependencies { implementation "androidx.webkit:webkit:1.13.0"; implementation "androidx.core:core:1.16.0" }
