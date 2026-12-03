@@ -54,6 +54,7 @@ public class MayLichWidget extends AppWidgetProvider {
             int happiness=Math.max(0,Math.min(5,pet.optInt("happiness",5)));
             int taps=Math.max(0,pet.optInt("tapCount",0))+1;
             int eaten=Math.max(0,pet.optInt("eatenTicks",0));
+            if(eaten>0) eaten--;
             if(taps>=10) {
                 taps=0;
                 happiness=Math.min(5,happiness+1);
@@ -61,6 +62,7 @@ public class MayLichWidget extends AppWidgetProvider {
             pet.put("lastInteraction",now);
             pet.put("processedTicks",0);
             pet.put("tapCount",taps);
+            pet.put("eatenTicks",eaten);
             pet.put("happiness",happiness);
             prefs.edit().putString("web_petState",pet.toString()).apply();
 
@@ -69,7 +71,35 @@ public class MayLichWidget extends AppWidgetProvider {
             state.put("petLastInteraction",now);
             state.put("petProcessedTicks",0);
             state.put("petTapCount",taps);
+            state.put("petEatenTicks",eaten);
             prefs.edit().putString("widget_state",state.toString()).apply();
+        } catch(Exception ignored) {}
+    }
+
+    private static void applyPetDecay(Context c, JSONObject state) {
+        long now=System.currentTimeMillis();
+        long last=state.optLong("petLastInteraction",now);
+        int processed=Math.max(0,state.optInt("petProcessedTicks",0));
+        int elapsed=(int)Math.max(0,(now-last)/PET_STEP_MS);
+        int pending=Math.max(0,elapsed-processed);
+        if(pending==0) return;
+        int happiness=Math.max(0,Math.min(5,state.optInt("petHappiness",5)));
+        int eaten=Math.max(0,state.optInt("petEatenTicks",0));
+        for(int i=0;i<pending;i++) {
+            if(happiness>0) happiness--;
+            else eaten++;
+        }
+        state.put("petHappiness",happiness);
+        state.put("petEatenTicks",eaten);
+        state.put("petProcessedTicks",elapsed);
+        android.content.SharedPreferences prefs=c.getSharedPreferences("maylich",Context.MODE_PRIVATE);
+        prefs.edit().putString("widget_state",state.toString()).apply();
+        try {
+            JSONObject pet=new JSONObject(prefs.getString("web_petState","{}"));
+            pet.put("happiness",happiness);
+            pet.put("eatenTicks",eaten);
+            pet.put("processedTicks",elapsed);
+            prefs.edit().putString("web_petState",pet.toString()).apply();
         } catch(Exception ignored) {}
     }
 
@@ -105,6 +135,7 @@ public class MayLichWidget extends AppWidgetProvider {
         } catch(Exception ignored) {}
         if(state==null) setFreshSolarFallback(v);
         if(state!=null) {
+            applyPetDecay(c,state);
             v.setTextViewText(R.id.widget_date,state.optString("date","Mây Lịch"));
             v.setTextViewText(R.id.widget_lunar,state.optString("lunar",""));
             v.setViewVisibility(R.id.widget_lunar,state.optBoolean("showLunar",true)?View.VISIBLE:View.GONE);
