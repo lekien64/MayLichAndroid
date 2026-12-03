@@ -10,6 +10,10 @@
     <TextView android:id="@+id/widget_personal" android:layout_width="match_parent" android:layout_height="15dp" android:gravity="center" android:singleLine="true" android:ellipsize="end" android:textColor="#A8EBDD" android:textSize="9sp" android:visibility="gone" />
     <LinearLayout android:layout_width="match_parent" android:layout_height="42dp" android:gravity="center_vertical" android:orientation="horizontal">
         <TextClock android:id="@+id/widget_clock" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:format24Hour="HH:mm" android:format12Hour="h:mm" android:text="20:15" android:textColor="#F4F0FA" android:textSize="34sp" android:fontFamily="sans-serif-light" android:letterSpacing="-0.06" />
+        <LinearLayout android:id="@+id/widget_pet_group" android:layout_width="48dp" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical" android:visibility="gone">
+            <ImageView android:id="@+id/widget_pet" android:layout_width="34dp" android:layout_height="30dp" android:src="@drawable/widget_pet_cat" android:scaleType="fitCenter" android:contentDescription="Chạm để chăm sóc thú cưng" />
+            <TextView android:id="@+id/widget_pet_mood" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:singleLine="true" android:text="Miu vui" android:textColor="#A8EBDD" android:textSize="6sp" />
+        </LinearLayout>
         <LinearLayout android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center_vertical|end" android:orientation="horizontal">
             <TextView android:id="@+id/widget_weather_icon" android:layout_width="34dp" android:layout_height="wrap_content" android:gravity="center" android:text="⛅" android:textSize="22sp" />
             <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="vertical">
