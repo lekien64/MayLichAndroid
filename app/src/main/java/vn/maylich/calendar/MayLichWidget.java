@@ -89,9 +89,13 @@ public class MayLichWidget extends AppWidgetProvider {
             if(happiness>0) happiness--;
             else eaten++;
         }
-        state.put("petHappiness",happiness);
-        state.put("petEatenTicks",eaten);
-        state.put("petProcessedTicks",elapsed);
+        try {
+            state.put("petHappiness",happiness);
+            state.put("petEatenTicks",eaten);
+            state.put("petProcessedTicks",elapsed);
+        } catch (org.json.JSONException ignored) {
+            return;
+        }
         android.content.SharedPreferences prefs=c.getSharedPreferences("maylich",Context.MODE_PRIVATE);
         prefs.edit().putString("widget_state",state.toString()).apply();
         try {
