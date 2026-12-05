@@ -142,6 +142,10 @@ public class MainActivity extends Activity {
                     state.put("showWeek",p.optBoolean("showWeek",true));
                     state.put("showCity",p.optBoolean("showCity",true));
                     state.put("accent",p.optString("accent","mint"));
+                    state.put("transparency",p.optInt("transparency",72));
+                    state.put("blur",p.optInt("blur",20));
+                    state.put("animation",p.optString("animation","flow"));
+                    state.put("layout",p.optString("layout","glass"));
                 }
                 prefs.edit().putString("widget_state",state.toString()).apply();
                 runOnUiThread(()->MayLichWidget.updateAll(context));
